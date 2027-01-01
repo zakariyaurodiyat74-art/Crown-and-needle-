@@ -453,6 +453,43 @@
         header.classList.remove('scrolled');
       }
     });
+    
+// ========== PORTFOLIO FILTERING ==========
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const portfolioItems = document.querySelectorAll(".portfolio-item");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        // Activate the clicked button
+        button.classList.add("active");
+
+        // Get selected category
+        const selectedFilter = button.dataset.filter;
+
+        // Show or hide portfolio items
+        portfolioItems.forEach(item => {
+            const itemCategory = item.dataset.category;
+
+            if (
+                selectedFilter === "all" ||
+                itemCategory === selectedFilter
+            ) {
+                item.classList.remove("hide");
+            } else {
+                item.classList.add("hide");
+            }
+        });
+
+    });
+});
+    
   </script>
 </body>
 </html>
