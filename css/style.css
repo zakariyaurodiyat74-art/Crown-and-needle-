@@ -647,45 +647,79 @@ a {
   line-height: 1.7;
 }
 
+
 /* ========== PORTFOLIO ========== */
+
 .portfolio {
   background: var(--off-white);
+  padding: 90px 0;
 }
+
+/* PORTFOLIO GRID */
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
+
+/* PORTFOLIO CARD */
 
 .portfolio-item {
   position: relative;
   overflow: hidden;
-  background: var(--white);
-  aspect-ratio: 3/4;
+  background: #fff;
+  aspect-ratio: 3 / 4;
   cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid rgba(184, 146, 65, 0.15);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease;
 }
+
+/* PORTFOLIO IMAGE */
 
 .portfolio-item img {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: contain;
+  display: block;
+  padding: 8px;
+  box-sizing: border-box;
   transition: transform 0.5s ease;
 }
 
-.portfolio-item:hover img {
-  transform: scale(1.06);
+/* HOVER EFFECT */
+
+.portfolio-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  border-color: var(--gold);
 }
+
+.portfolio-item:hover img {
+  transform: scale(1.04);
+}
+
+/* IMAGE OVERLAY */
 
 .portfolio-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.75) 0%, transparent 50%);
+  background: linear-gradient(
+    to top,
+    rgba(10, 30, 22, 0.88),
+    rgba(10, 30, 22, 0.05) 65%
+  );
+
   display: flex;
   align-items: flex-end;
-  padding: 20px;
+  padding: 22px;
+
   opacity: 0;
-  transition: var(--transition);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
 .portfolio-item:hover .portfolio-overlay {
@@ -693,10 +727,55 @@ a {
 }
 
 .portfolio-overlay span {
-  color: var(--white);
-  font-size: 0.9rem;
-  font-weight: 500;
+  color: #fff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
   letter-spacing: 0.5px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+  .portfolio {
+    padding: 60px 0;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .portfolio-item {
+    border-radius: 6px;
+  }
+
+  .portfolio-item img {
+    padding: 4px;
+  }
+
+  .portfolio-overlay {
+    opacity: 1;
+    padding: 10px;
+    background: linear-gradient(
+      to top,
+      rgba(10, 30, 22, 0.8),
+      transparent 75%
+    );
+  }
+
+  .portfolio-overlay span {
+    font-size: 0.9rem;
+  }
 }
 
 /* ========== CONTACT ========== */
