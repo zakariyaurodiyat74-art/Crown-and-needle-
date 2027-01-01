@@ -428,42 +428,45 @@
       }
     });
     
+
 // ========== PORTFOLIO FILTERING ==========
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-const portfolioItems = document.querySelectorAll(".portfolio-item");
+const portfolioSection = document.querySelector("#portfolio");
+const filterButtons = portfolioSection.querySelectorAll(".filter-btn");
+const portfolioItems = portfolioSection.querySelectorAll(".portfolio-item");
 
 filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
 
-        // Remove active class from all buttons
+    button.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const selectedFilter = this.dataset.filter;
+
+        // Change active button
         filterButtons.forEach(btn => {
             btn.classList.remove("active");
         });
 
-        // Activate the clicked button
-        button.classList.add("active");
+        this.classList.add("active");
 
-        // Get selected category
-        const selectedFilter = button.dataset.filter;
-
-        // Show or hide portfolio items
+        // Display matching designs
         portfolioItems.forEach(item => {
-            const itemCategory = item.dataset.category;
 
-            if (
-                selectedFilter === "all" ||
-                itemCategory === selectedFilter
-            ) {
+            const category = item.dataset.category;
+
+            if (selectedFilter === "all" || category === selectedFilter) {
                 item.classList.remove("hide");
             } else {
                 item.classList.add("hide");
             }
+
         });
 
     });
+
 });
-    
+
   </script>
 </body>
 </html>
